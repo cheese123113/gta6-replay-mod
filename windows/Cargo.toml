@@ -1,0 +1,20 @@
+[package]
+name = "replay"
+version = "18.2.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+# The mod itself is the same source as for PengVIn; `host` does on Windows what PengVIn does there.
+[lib]
+path = "../pengvin/src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+pengvin-mod = { path = "host" }
+
+[profile.release]
+panic = "unwind"
+strip = true
+
+[workspace]

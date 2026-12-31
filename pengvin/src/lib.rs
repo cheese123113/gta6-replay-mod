@@ -1,5 +1,5 @@
-// Mission replay for PengVIn: turns Rockstar's own cut "Replay" button back on in GTA 6 (1.0.2.1).
-// The Windows version is in ../src.
+// Mission replay: turns Rockstar's own cut "Replay" button back on in GTA 6 (1.0.2.1).
+// Written for PengVIn; the Windows version is this same file with ../windows/host in PengVIn's place.
 //
 // The progress menu lists every story mission under "Story Recap". Each entry has two fields the released data never
 // fills in: SelectableHintText (the button's label) and ScriptEventHashParam (the mission id sent to the game's scripts

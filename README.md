@@ -9,16 +9,26 @@ Brings back the Replay button the released game left out: **Progress > Story Rec
 
 ## Versions
 
-| Folder | For | Version |
-| --- | --- | --- |
-| `pengvin/` | PengVIn on Linux | 18.2.0 |
-| `src/` | Windows ports that load `.dll` mods | 17, without the fixes made since |
+Both are version 18.2.0 and share one source, `pengvin/src/lib.rs`.
 
-Known gaps in 18.2.0: replaying Checking Out and the quicker return after quitting have not been tried in the game yet. After quitting, the world from before the mission shows for a moment until your save loads.
+| Folder | For |
+| --- | --- |
+| `pengvin/` | PengVIn on Linux |
+| `windows/` | Windows ports that load `.dll` mods, such as Suspect. `windows/host` finds the game and does the hooking |
+| `older-builds/` | Earlier Windows versions, up to 17 |
 
-## Install (PengVIn)
+Known gaps in 18.2.0:
 
-Close the game, back up your saves, and unpack the release zip into `~/.local/share/PengVIn/mods/`. Then switch the mod on in PengVIn.
+- The Windows version has only been built, never run or tested.
+- Replaying Checking Out and the quicker return after quitting have not been tried in the game yet.
+- After quitting, the world from before the mission shows for a moment until your save loads.
+
+## Install
+
+Close the game and back up your saves first.
+
+- **PengVIn:** unpack the PengVIn zip into `~/.local/share/PengVIn/mods/`, then switch the mod on in PengVIn.
+- **Suspect:** drop the Windows zip or `replay.dll` on the launcher's Mods page. Remove an older `replay.dll` first. It writes `replay.log` beside itself.
 
 ## Build (PengVIn)
 
@@ -31,4 +41,11 @@ Tests read the game's program and two of its scripts, which are not part of this
 
     GAME_EXE=<game program> SCRIPTS=<folder with the raw scripts> cargo test --release -- --test-threads=1
 
-The PengVIn version is GPL-3.0-or-later.
+## Build (Windows)
+
+    cd windows
+    cargo build --release --target x86_64-pc-windows-gnu
+
+From Linux, `cargo zigbuild` with the same arguments does it without a Windows toolchain.
+
+GPL-3.0-or-later.
