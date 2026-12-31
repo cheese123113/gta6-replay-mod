@@ -1,0 +1,21 @@
+[package]
+name = "mission-replay"
+version = "18.2.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "mission_replay"
+crate-type = ["cdylib"]
+
+[dependencies]
+pengvin-mod = { path = "../../pengvin-mod" }
+
+[dev-dependencies]
+libc = "0.2"
+
+[profile.release]
+strip = true
+
+[workspace]

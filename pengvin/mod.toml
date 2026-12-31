@@ -1,0 +1,5 @@
+name = "Mission Replay"
+version = "18.2.0"
+description = "Brings back the cut Replay button for finished missions in Progress > Story Recap."
+library = "libmission_replay.so"
+enabled = false
